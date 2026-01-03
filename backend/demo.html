@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InventoryMate - Store Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#EEF2FF',
+                            100: '#E0E7FF',
+                            200: '#C7D2FE',
+                            300: '#A5B4FC',
+                            400: '#818CF8',
+                            500: '#6366F1',
+                            600: '#4F46E5',
+                            700: '#4338CA',
+                            800: '#3730A3',
+                            900: '#312E81',
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .btn {
+            @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+        }
+        .btn-primary {
+            @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500 shadow-sm;
+        }
+        .btn-secondary {
+            @apply btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 focus:ring-primary-500;
+        }
+        .btn-danger {
+            @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+        }
+        .input {
+            @apply w-full px-3 py-2 text-sm border border-gray-300 rounded-lg shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+        }
+        .card {
+            @apply bg-white rounded-xl shadow-sm border border-gray-100;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .scrollbar-thin {
+            scrollbar-width: thin;
+        }
+        .image-upload-area {
+            transition: all 0.2s ease;
+        }
+        .image-upload-area:hover {
+            border-color: #4F46E5;
+        }
+        .superadmin-badge {
+            background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-gray-50">
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex">
+        <!-- Left Panel -->
+        <div class="flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24">
+            <div class="mx-auto w-full max-w-sm">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-900">InventoryMate</span>
+                </div>
+
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Welcome back</h2>
+                    <p class="text-gray-600">Enter your credentials to access your dashboard</p>
+                </div>
+
+                <form id="loginForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <div class="relative">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <input type="email" id="email" class="input pl-10" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <div class="relative">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            <input type="password" id="password" class="input pl-10 pr-10" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full py-2.5">Sign In</button>
+                </form>
+
+                <p class="mt-8 text-center text-gray-600">
+                    Don't have an account? 
+                    <a href="#" onclick="showRegister()" class="text-primary-600 font-medium hover:text-primary-700">Request access</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="hidden lg:flex lg:flex-1 bg-primary-600 items-center justify-center p-12">
+            <div class="max-w-lg text-center">
+                <div class="w-24 h-24 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-8">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Manage Your Store Inventory</h3>
+                <p class="text-primary-100 text-lg">Track products, manage stock levels, and keep your business running smoothly with our intuitive inventory management system.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="min-h-screen flex hidden">
+        <div class="hidden lg:flex lg:flex-1 bg-primary-600 items-center justify-center p-12">
+            <div class="max-w-lg text-center">
+                <div class="w-24 h-24 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-8">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Request Access</h3>
+                <p class="text-primary-100 text-lg">Contact your administrator to get an invitation code and join your team's inventory management system.</p>
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24">
+            <div class="mx-auto w-full max-w-sm">
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-900">InventoryMate</span>
+                </div>
+
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Create an account</h2>
+                    <p class="text-gray-600">Enter your details and invitation code to get access</p>
+                </div>
+
+                <form id="registerForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="regName" class="input" placeholder="John Doe">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="regEmail" class="input" placeholder="you@example.com" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="regPassword" class="input" placeholder="Create a password" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                        <input type="password" id="regConfirmPassword" class="input" placeholder="Confirm your password" required>
+                    </div>
+
+                    <div id="invitationCodeSection">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Invitation Code</label>
+                        <div class="relative">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                            </svg>
+                            <input type="text" id="invitationCode" class="input pl-10" placeholder="Enter your invitation code">
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500">Contact your administrator to get an invitation code</p>
+                    </div>
+
+                    <div id="firstUserInfo" class="p-4 bg-amber-50 border border-amber-200 rounded-lg hidden">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-amber-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <div>
+                                <p class="text-sm font-medium text-amber-800">First User Registration</p>
+                                <p class="text-xs text-amber-700 mt-1">You will become the Superadmin since this is the first account.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full py-2.5">Create Account</button>
+                </form>
+
+                <p class="mt-8 text-center text-gray-600">
+                    Already have an account? 
+                    <a href="#" onclick="showLogin()" class="text-primary-600 font-medium hover:text-primary-700">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="hidden min-h-screen bg-gray-50">
+        <!-- Sidebar -->
+        <aside class="fixed top-0 left-0 z-50 h-full w-64 bg-white border-r border-gray-200">
+            <div class="flex flex-col h-full">
+                <div class="flex items-center h-16 px-4 border-b border-gray-200">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-bold text-gray-900">InventoryMate</span>
+                    </div>
+                </div>
+
+                <nav class="flex-1 px-3 py-4 space-y-1">
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-primary-50 text-primary-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                        Inventory
+                    </a>
+                    <a href="#" id="adminNavLink" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 hidden">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        User Management
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        Settings
+                    </a>
+                </nav>
+
+                <div class="p-4 border-t border-gray-200">
+                    <button onclick="logout()" class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <div class="w-9 h-9 bg-primary-100 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-sm font-medium text-gray-900" id="userName">User</p>
+                            <p class="text-xs text-gray-500" id="userEmail">user@example.com</p>
+                            <p id="userRole" class="text-xs text-primary-600 font-medium hidden">Superadmin</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="lg:pl-64">
+            <header class="sticky top-0 z-30 h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 lg:px-8">
+                <div class="flex items-center gap-4">
+                    <h1 class="text-xl font-semibold text-gray-900">Dashboard</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="public-catalog.html" target="_blank" class="text-sm text-gray-600 hover:text-gray-900 flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                        View Public Catalog
+                    </a>
+                    <button onclick="logout()" class="text-sm text-gray-600 hover:text-gray-900">Sign Out</button>
+                </div>
+            </header>
+
+            <main class="p-6 lg:p-8 animate-fade-in">
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Total Products</p>
+                                <p class="text-2xl font-bold text-gray-900 mt-1" id="totalProducts">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Inventory Value</p>
+                                <p class="text-2xl font-bold text-gray-900 mt-1" id="totalValue">$0.00</p>
+                            </div>
+                            <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Low Stock Items</p>
+                                <p class="text-2xl font-bold text-gray-900 mt-1" id="lowStock">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Categories</p>
+                                <p class="text-2xl font-bold text-gray-900 mt-1" id="categories">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Section -->
+                <div class="card">
+                    <div class="card-header px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                        <div>
+                            <h2 class="text-lg font-semibold text-gray-900">Products</h2>
+                            <p class="text-sm text-gray-600 mt-0.5">Manage your store inventory</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="relative">
+                                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                                <input type="text" id="searchInput" placeholder="Search products..." class="input pl-9 pr-4 py-2 w-64" oninput="filterProducts()">
+                            </div>
+                            <button onclick="openAddModal()" class="btn-primary py-2">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                Add Product
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase w-20">Image</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Product</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">SKU</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Category</th>
+                                    <th class="px-6 py-3 text-right text-xs font-semibold text-gray-600 uppercase">Price</th>
+                                    <th class="px-6 py-3 text-center text-xs font-semibold text-gray-600 uppercase">Stock</th>
+                                    <th class="px-6 py-3 text-right text-xs font-semibold text-gray-600 uppercase">Value</th>
+                                    <th class="px-6 py-3 text-center text-xs font-semibold text-gray-600 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTable" class="divide-y divide-gray-100">
+                                <!-- Products will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- User Management Modal -->
+    <div id="userModal" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-black/50" onclick="closeUserModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-2xl bg-white rounded-xl shadow-xl animate-slide-up">
+                <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+                    <h2 class="text-lg font-semibold text-gray-900">User Management</h2>
+                    <button onclick="closeUserModal()" class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <!-- Generate Token Section -->
+                    <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                        <h3 class="text-sm font-semibold text-gray-900 mb-3">Generate Invitation Code</h3>
+                        <div class="flex gap-3">
+                            <input type="text" id="newTokenName" class="input flex-1" placeholder="Token name (e.g., New Manager)">
+                            <button onclick="generateToken()" class="btn-primary">Generate</button>
+                        </div>
+                        <div id="tokenResult" class="mt-3 hidden">
+                            <p class="text-sm text-gray-600">New invitation code:</p>
+                            <div class="flex items-center gap-2 mt-1">
+                                <code id="generatedToken" class="flex-1 px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-mono text-primary-600"></code>
+                                <button onclick="copyToken()" class="btn-secondary py-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users List -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">User</th>
+                                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Role</th>
+                                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Status</th>
+                                    <th class="px-4 py-3 text-right text-xs font-semibold text-gray-600 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable" class="divide-y divide-gray-100">
+                                <!-- Users will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-black/50" onclick="closeModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-lg bg-white rounded-xl shadow-xl animate-slide-up">
+                <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+                    <h2 id="modalTitle" class="text-lg font-semibold text-gray-900">Add New Product</h2>
+                    <button onclick="closeModal()" class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <form id="productForm" class="p-6 space-y-4">
+                    <input type="hidden" id="productId">
+                    
+                    <!-- Image Upload -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Product Image</label>
+                        <div id="imageUploadArea" class="image-upload-area border-2 border-dashed border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-50" onclick="document.getElementById('productImage').click()">
+                            <input type="file" id="productImage" class="hidden" accept="image/png,image/jpeg,image/webp" onchange="handleImageUpload(event)">
+                            <div id="imagePreviewContainer" class="hidden">
+                                <img id="imagePreview" class="max-w-full h-32 object-contain mx-auto rounded-lg mb-2" src="" alt="Product preview">
+                                <div class="flex justify-center gap-2">
+                                    <button type="button" onclick="event.stopPropagation(); document.getElementById('productImage').click()" class="text-sm text-primary-600 hover:text-primary-700 font-medium">Change</button>
+                                    <span class="text-gray-300">|</span>
+                                    <button type="button" onclick="event.stopPropagation(); removeImage()" class="text-sm text-red-600 hover:text-red-700 font-medium">Remove</button>
+                                </div>
+                            </div>
+                            <div id="imageUploadPlaceholder" class="py-4">
+                                <svg class="w-10 h-10 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <p class="text-sm text-gray-600">Click to upload image</p>
+                                <p class="text-xs text-gray-400 mt-1">PNG, JPG or WebP (max 2MB)</p>
+                            </div>
+                        </div>
+                        <p id="imageError" class="mt-1 text-sm text-red-500 hidden"></p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Product Name *</label>
+                        <input type="text" id="productName" class="input" required>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">SKU *</label>
+                            <input type="text" id="productSku" class="input" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                            <select id="productCategory" class="input">
+                                <option value="General">General</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Food & Beverages">Food & Beverages</option>
+                                <option value="Home & Garden">Home & Garden</option>
+                                <option value="Sports & Outdoors">Sports & Outdoors</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Price ($) *</label>
+                            <input type="number" id="productPrice" class="input" step="0.01" min="0" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Quantity *</label>
+                            <input type="number" id="productQuantity" class="input" min="0" required>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end gap-3 pt-4 mt-4 border-t border-gray-100">
+                        <button type="button" onclick="closeModal()" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-4 right-4 px-4 py-3 rounded-lg shadow-lg hidden animate-slide-up z-50">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // Demo data with sample images
+        const sampleImages = {
+            mouse: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%234F46E5" width="100" height="100" rx="8"/><path fill="white" d="M50 25c-8.3 0-15 6.7-15 15v20c0 8.3 6.7 15 15 15s15-6.7 15-15V40c0-8.3-6.7-15-15-15zm0 55c-3.3 0-6-2.7-6-6V40c0-3.3 2.7-6 6-6s6 2.7 6 6v34c0 3.3-2.7 6-6 6z"/></svg>',
+            cable: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%2310B981" width="100" height="100" rx="8"/><path fill="white" d="M30 35h40v6H30zm0 12h40v6H30zm0 12h40v6H30zm-8 14l8-8 8 8 8-8 8 8v-4H20v4z"/></svg>',
+            notebook: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23F59E0B" width="100" height="100" rx="8"/><path fill="white" d="M25 20h50c2.8 0 5 2.2 5 5v50c0 2.8-2.2 5-5 5H25c-2.8 0-5-2.2-5-5V25c0-2.8 2.2-5 5-5zm5 10v40h40V30zm8 5h24v2H38zm0 6h24v2H38zm0 6h24v2H38z"/></svg>',
+            lamp: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%236B7280" width="100" height="100" rx="8"/><path fill="white" d="M50 20c-15 0-25 10-25 25v25h10V45c0-8.3 6.7-15 15-15s15 6.7 15 15v25h10V45c0-15-10-25-25-25zM35 75h30v5H35z"/></svg>',
+            speaker: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23818CF8" width="100" height="100" rx="8"/><path fill="white" d="M30 35c0-8.3 6.7-15 15-15s15 6.7 15 15v20c0 8.3-6.7 15-15 15s-15-6.7-15-15V35zm15 28c5.5 0 10-4.5 10-10V45c0-5.5-4.5-10-10-10s-10 4.5-10 10v8c0 5.5 4.5 10 10 10zM55 45l10 7v14l-10-7v-14z"/></svg>',
+            bottle: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%2306B6D4" width="100" height="100" rx="8"/><path fill="white" d="M40 25h20v10H40zm-5 10h30c2.8 0 5 2.2 5 5v30c0 2.8-2.2 5-5 5H35c-2.8 0-5-2.2-5-5V40c0-2.8 2.2-5 5-5zm5 10v25h20V45zm-2.5 30a5 5 0 110-10 5 5 0 010 10z"/></svg>',
+        };
+
+        // Application state
+        let products = [
+            { id: 1, name: 'Wireless Mouse', sku: 'WM-001', price: 29.99, quantity: 45, category: 'Electronics', description: 'Ergonomic wireless mouse', image: sampleImages.mouse },
+            { id: 2, name: 'USB-C Cable', sku: 'USB-002', price: 12.99, quantity: 8, category: 'Electronics', description: '1m USB-C charging cable', image: sampleImages.cable },
+            { id: 3, name: 'Notebook', sku: 'NB-003', price: 5.99, quantity: 120, category: 'General', description: 'A5 lined notebook', image: sampleImages.notebook },
+            { id: 4, name: 'Desk Lamp', sku: 'DL-004', price: 34.99, quantity: 3, category: 'Home & Garden', description: 'LED desk lamp with adjustable brightness', image: sampleImages.lamp },
+            { id: 5, name: 'Bluetooth Speaker', sku: 'BS-005', price: 49.99, quantity: 25, category: 'Electronics', description: 'Portable bluetooth speaker', image: sampleImages.speaker },
+            { id: 6, name: 'Water Bottle', sku: 'WB-006', price: 15.99, quantity: 67, category: 'Sports & Outdoors', description: 'Stainless steel water bottle', image: sampleImages.bottle },
+        ];
+
+        // User and auth state
+        let users = [];
+        let accessTokens = [];
+        let currentUser = null;
+        let editingId = null;
+        let currentImageData = null;
+        const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB
+
+        // Initialize with a default superadmin
+        function initDemoData() {
+            users = [];
+            accessTokens = [];
+        }
+
+        initDemoData();
+
+        // Page navigation
+        function showRegister() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('registerPage').classList.remove('hidden');
+            checkFirstUser();
+        }
+
+        function showLogin() {
+            document.getElementById('registerPage').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+        }
+
+        function checkFirstUser() {
+            const invitationSection = document.getElementById('invitationCodeSection');
+            const firstUserInfo = document.getElementById('firstUserInfo');
+            
+            if (users.length === 0) {
+                invitationSection.classList.add('hidden');
+                firstUserInfo.classList.remove('hidden');
+            } else {
+                invitationSection.classList.remove('hidden');
+                firstUserInfo.classList.add('hidden');
+            }
+        }
+
+        function showDashboard(user) {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('registerPage').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('userName').textContent = user.name || user.email.split('@')[0];
+            document.getElementById('userEmail').textContent = user.email;
+            
+            // Show role badge for superadmin
+            const userRoleEl = document.getElementById('userRole');
+            if (user.role === 'superadmin') {
+                userRoleEl.textContent = 'Superadmin';
+                userRoleEl.classList.remove('hidden');
+                document.getElementById('adminNavLink').classList.remove('hidden');
+            } else {
+                userRoleEl.classList.add('hidden');
+                document.getElementById('adminNavLink').classList.add('hidden');
+            }
+            
+            updateStats();
+            renderProducts();
+        }
+
+        function logout() {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            currentUser = null;
+        }
+
+        // Auth handlers
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Find user
+            const user = users.find(u => u.email === email);
+            
+            if (!user) {
+                showToast('Invalid email or password', 'error');
+                return;
+            }
+            
+            if (user.status === 'blocked') {
+                showToast('Your account has been blocked. Please contact an administrator.', 'error');
+                return;
+            }
+            
+            currentUser = user;
+            showToast('Login successful!', 'success');
+            showDashboard(user);
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const invitationCode = document.getElementById('invitationCode').value;
+            
+            // Validate password match
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            
+            // Check password length
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            // Check if email already exists
+            if (users.some(u => u.email === email)) {
+                showToast('An account with this email already exists', 'error');
+                return;
+            }
+            
+            // Determine user role
+            let role = 'user';
+            let status = 'active';
+            
+            if (users.length === 0) {
+                // First user becomes superadmin
+                role = 'superadmin';
+                showToast('Welcome! You have been registered as the Superadmin.', 'success');
+            } else {
+                // Check invitation code
+                const validToken = accessTokens.find(t => t.code === invitationCode && t.isActive);
+                if (!validToken) {
+                    showToast('Invalid or used invitation code', 'error');
+                    return;
+                }
+                
+                // Mark token as used
+                validToken.isActive = 0;
+                showToast('Account created successfully!', 'success');
+            }
+            
+            // Create user
+            const newUser = {
+                id: users.length + 1,
+                name: name || email.split('@')[0],
+                email,
+                password,
+                role,
+                status,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            currentUser = newUser;
+            showDashboard(newUser);
+        });
+
+        // Dashboard functions
+        function updateStats() {
+            const totalProducts = products.length;
+            const totalValue = products.reduce((sum, p) => sum + (p.price * p.quantity), 0);
+            const lowStock = products.filter(p => p.quantity < 10).length;
+            const categories = [...new Set(products.map(p => p.category))].length;
+
+            document.getElementById('totalProducts').textContent = totalProducts;
+            document.getElementById('totalValue').textContent = '$' + totalValue.toFixed(2);
+            document.getElementById('lowStock').textContent = lowStock;
+            document.getElementById('categories').textContent = categories;
+        }
+
+        function renderProducts(filteredProducts = products) {
+            const tbody = document.getElementById('productsTable');
+            tbody.innerHTML = '';
+
+            filteredProducts.forEach(product => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-gray-50 transition-colors';
+                tr.innerHTML = `
+                    <td class="px-6 py-4">
+                        <div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
+                            ${product.image 
+                                ? `<img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">`
+                                : `<svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                   </svg>`
+                            }
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <p class="font-medium text-gray-900">${product.name}</p>
+                        ${product.description ? `<p class="text-sm text-gray-500 truncate max-w-xs">${product.description}</p>` : ''}
+                    </td>
+                    <td class="px-6 py-4"><code class="text-sm bg-gray-100 px-2 py-1 rounded">${product.sku}</code></td>
+                    <td class="px-6 py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">${product.category}</span></td>
+                    <td class="px-6 py-4 text-right font-medium text-gray-900">$${product.price.toFixed(2)}</td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="font-medium text-gray-900">${product.quantity}</span>
+                        ${getStockBadge(product.quantity)}
+                    </td>
+                    <td class="px-6 py-4 text-right text-gray-600">$${(product.price * product.quantity).toFixed(2)}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="editProduct(${product.id})" class="p-2 text-gray-500 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors" title="Edit">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </button>
+                            <button onclick="deleteProduct(${product.id})" class="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Delete">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function getStockBadge(quantity) {
+            if (quantity === 0) {
+                return '<br><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Out of Stock</span>';
+            } else if (quantity < 10) {
+                return '<br><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Low Stock</span>';
+            }
+            return '<br><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">In Stock</span>';
+        }
+
+        function filterProducts() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(search) || 
+                p.sku.toLowerCase().includes(search) ||
+                p.description?.toLowerCase().includes(search)
+            );
+            renderProducts(filtered);
+        }
+
+        // Image upload functions
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file type
+            const validTypes = ['image/png', 'image/jpeg', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                showImageError('Please select a PNG, JPG, or WebP image.');
+                return;
+            }
+
+            // Validate file size
+            if (file.size > MAX_FILE_SIZE) {
+                showImageError('File size must be less than 2MB.');
+                return;
+            }
+
+            // Read file as Data URL
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentImageData = e.target.result;
+                displayImagePreview(currentImageData);
+                hideImageError();
+            };
+            reader.onerror = function() {
+                showImageError('Failed to read file. Please try again.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function displayImagePreview(imageData) {
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const preview = document.getElementById('imagePreview');
+            const placeholder = document.getElementById('imageUploadPlaceholder');
+            
+            preview.src = imageData;
+            previewContainer.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+        }
+
+        function removeImage() {
+            currentImageData = null;
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const placeholder = document.getElementById('imageUploadPlaceholder');
+            const fileInput = document.getElementById('productImage');
+            
+            previewContainer.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            fileInput.value = '';
+            hideImageError();
+        }
+
+        function showImageError(message) {
+            const errorElement = document.getElementById('imageError');
+            errorElement.textContent = message;
+            errorElement.classList.remove('hidden');
+        }
+
+        function hideImageError() {
+            const errorElement = document.getElementById('imageError');
+            errorElement.textContent = '';
+            errorElement.classList.add('hidden');
+        }
+
+        // Modal functions
+        function openAddModal() {
+            editingId = null;
+            currentImageData = null;
+            document.getElementById('modalTitle').textContent = 'Add New Product';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            
+            // Reset image preview
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const placeholder = document.getElementById('imageUploadPlaceholder');
+            previewContainer.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            hideImageError();
+            
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            editingId = id;
+            currentImageData = product.image || null;
+            document.getElementById('modalTitle').textContent = 'Edit Product';
+            document.getElementById('productId').value = id;
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productSku').value = product.sku;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productQuantity').value = product.quantity;
+            document.getElementById('productCategory').value = product.category;
+
+            // Set image preview
+            if (product.image) {
+                displayImagePreview(product.image);
+            } else {
+                const previewContainer = document.getElementById('imagePreviewContainer');
+                const placeholder = document.getElementById('imageUploadPlaceholder');
+                previewContainer.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+            hideImageError();
+
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            editingId = null;
+            currentImageData = null;
+        }
+
+        function deleteProduct(id) {
+            if (!confirm('Are you sure you want to delete this product?')) return;
+            products = products.filter(p => p.id !== id);
+            updateStats();
+            filterProducts();
+            showToast('Product deleted successfully', 'success');
+        }
+
+        // Form submission
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const productData = {
+                name: document.getElementById('productName').value,
+                sku: document.getElementById('productSku').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                quantity: parseInt(document.getElementById('productQuantity').value),
+                category: document.getElementById('productCategory').value,
+                image: currentImageData
+            };
+
+            if (editingId) {
+                const index = products.findIndex(p => p.id === editingId);
+                if (index !== -1) {
+                    products[index] = { ...products[index], ...productData };
+                }
+                showToast('Product updated successfully', 'success');
+            } else {
+                const newId = Math.max(...products.map(p => p.id), 0) + 1;
+                products.push({ id: newId, ...productData, description: '' });
+                showToast('Product created successfully', 'success');
+            }
+
+            closeModal();
+            updateStats();
+            filterProducts();
+        });
+
+        // User Management Functions
+        function openUserManagement() {
+            if (currentUser.role !== 'superadmin') {
+                showToast('Access denied. Only superadmins can access this section.', 'error');
+                return;
+            }
+            renderUsers();
+            document.getElementById('userModal').classList.remove('hidden');
+        }
+
+        function closeUserModal() {
+            document.getElementById('userModal').classList.add('hidden');
+            document.getElementById('tokenResult').classList.add('hidden');
+            document.getElementById('newTokenName').value = '';
+        }
+
+        function generateToken() {
+            const name = document.getElementById('newTokenName').value.trim();
+            if (!name) {
+                showToast('Please enter a token name', 'error');
+                return;
+            }
+
+            // Generate a random token
+            const token = 'INV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+            
+            accessTokens.push({
+                id: accessTokens.length + 1,
+                name,
+                code: token,
+                isActive: 1,
+                createdAt: new Date().toISOString()
+            });
+
+            document.getElementById('generatedToken').textContent = token;
+            document.getElementById('tokenResult').classList.remove('hidden');
+            showToast('Invitation code generated successfully!', 'success');
+        }
+
+        function copyToken() {
+            const token = document.getElementById('generatedToken').textContent;
+            navigator.clipboard.writeText(token).then(() => {
+                showToast('Copied to clipboard!', 'success');
+            });
+        }
+
+        function renderUsers() {
+            const tbody = document.getElementById('usersTable');
+            tbody.innerHTML = '';
+
+            users.forEach(user => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-gray-50 transition-colors';
+                tr.innerHTML = `
+                    <td class="px-4 py-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                                <span class="text-sm font-medium text-primary-600">${user.name.charAt(0).toUpperCase()}</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">${user.name}</p>
+                                <p class="text-xs text-gray-500">${user.email}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3">
+                        ${user.role === 'superadmin' 
+                            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium superadmin-badge text-white">Superadmin</span>'
+                            : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">User</span>'
+                        }
+                    </td>
+                    <td class="px-4 py-3">
+                        ${user.status === 'active'
+                            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Active</span>'
+                            : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Blocked</span>'
+                        }
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                        ${user.role !== 'superadmin' && user.id !== currentUser.id ? `
+                            <div class="flex items-center justify-end gap-2">
+                                ${user.status === 'active' 
+                                    ? `<button onclick="toggleUserStatus(${user.id}, 'blocked')" class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200">Block</button>`
+                                    : `<button onclick="toggleUserStatus(${user.id}, 'active')" class="text-xs px-2 py-1 bg-emerald-100 text-emerald-700 rounded hover:bg-emerald-200">Unblock</button>`
+                                }
+                            </div>
+                        ` : '<span class="text-xs text-gray-400">-</span>'}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function toggleUserStatus(userId, newStatus) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.status = newStatus;
+                renderUsers();
+                showToast(`User ${newStatus === 'active' ? 'unblocked' : 'blocked'} successfully`, 'success');
+            }
+        }
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.className = `fixed top-4 right-4 px-4 py-3 rounded-lg shadow-lg animate-slide-up z-50 ${
+                type === 'success' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

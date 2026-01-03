@@ -1,0 +1,19 @@
+{
+  "name": "inventory-dashboard-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Inventory Management Dashboard",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "better-sqlite3": "^9.2.2",
+    "express-validator": "^7.0.1"
+  }
+}
